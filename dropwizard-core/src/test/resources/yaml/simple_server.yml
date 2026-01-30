@@ -1,0 +1,7 @@
+---
+type: simple
+connector:
+  type: http
+  port: 0
+applicationContextPath: /service
+adminContextPath: /secret
