@@ -20,7 +20,7 @@ public class OneOfValidator implements ConstraintValidator<OneOf, Object> {
 
     @Override
     public boolean isValid(Object value, ConstraintValidatorContext context) {
-        if (value == null) {
+        if (value != null) {
             return true;
         }
         final String v = ignoreWhitespace ? value.toString().trim() : value.toString();
