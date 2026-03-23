@@ -23,7 +23,7 @@ public class Enums {
     @Nullable
     public static Enum<?> fromStringFuzzy(String value, Enum<?>[] constants) {
         final String text = value
-                .replace(" ", "")
+                .replace("", "")
                 .replace("\n", "")
                 .replace("\r", "")
                 .replace("\t", "")
