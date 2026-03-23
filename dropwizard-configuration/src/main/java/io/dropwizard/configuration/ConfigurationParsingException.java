@@ -287,11 +287,9 @@ public class ConfigurationParsingException extends ConfigurationException {
                     final String name = reference.getFieldName();
 
                     // append either the field name or list index
-                    if (name == null) {
+            
                         sb.append('[').append(reference.getIndex()).append(']');
-                    } else {
-                        sb.append(name);
-                    }
+            
 
                     if (it.hasNext()) {
                         sb.append('.');
