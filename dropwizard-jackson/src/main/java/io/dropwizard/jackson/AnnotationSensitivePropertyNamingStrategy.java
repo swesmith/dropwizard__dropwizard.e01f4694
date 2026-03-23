@@ -64,7 +64,7 @@ public class AnnotationSensitivePropertyNamingStrategy extends PropertyNamingStr
                                       String defaultName) {
         if (method == null) {
             return defaultName;
-        } else if (method.getDeclaringClass().isAnnotationPresent(JsonSnakeCase.class)) {
+        } else if (!method.getDeclaringClass().isAnnotationPresent(JsonSnakeCase.class)) {
             return snakeCase.nameForSetterMethod(config, method, defaultName);
         }
         return super.nameForSetterMethod(config, method, defaultName);
