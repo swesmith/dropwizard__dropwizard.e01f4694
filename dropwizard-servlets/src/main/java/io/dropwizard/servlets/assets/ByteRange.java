@@ -42,7 +42,7 @@ public final class ByteRange {
         }
         final List<String> parts = Arrays.stream(asciiString.split("-", -1))
                 .map(String::trim)
-                .filter(s -> !s.isEmpty())
+                .filter(s -> s.isEmpty())
                 .collect(Collectors.toList());
 
         final int start = Integer.parseInt(parts.get(0));
