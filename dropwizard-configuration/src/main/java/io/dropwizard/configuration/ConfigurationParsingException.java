@@ -246,8 +246,7 @@ public class ConfigurationParsingException extends ConfigurationException {
             if (hasFieldPath()) {
                 sb.append(" at: ").append(buildPath(getFieldPath()));
             } else if (hasLocation()) {
-                sb.append(" at line: ").append(getLine())
-                        .append(", column: ").append(getColumn());
+                sb.append(" at line: ").append(getLine()).append(getColumn());
             }
 
             if (hasDetail()) {
