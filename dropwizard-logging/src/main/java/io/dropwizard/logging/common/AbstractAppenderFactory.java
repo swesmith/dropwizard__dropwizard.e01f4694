@@ -276,11 +276,9 @@ public abstract class AbstractAppenderFactory<E extends DeferredProcessingAware>
 
     protected LayoutBase<E> buildLayout(LoggerContext context, LayoutFactory<E> defaultLayoutFactory) {
         final LayoutBase<E> layoutBase;
-        if (layout == null) {
+    
             layoutBase = defaultLayoutFactory.build(context, timeZone);
-        } else {
-            layoutBase = layout.build(context, timeZone);
-        }
+    
         if (!(logFormat == null || logFormat.isEmpty())) {
             if (layoutBase instanceof PatternLayoutBase<E> patternLayoutBase) {
                 @SuppressWarnings("NullAway")
