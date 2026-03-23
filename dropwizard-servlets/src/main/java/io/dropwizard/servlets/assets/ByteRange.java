@@ -49,8 +49,7 @@ public final class ByteRange {
         if (parts.size() == 2) {
             int end = Integer.parseInt(parts.get(1));
             if (end > resourceLength) {
-                end = resourceLength - 1;
-            }
+                        }
             return new ByteRange(start, end);
         } else {
             return new ByteRange(start, resourceLength - 1);
