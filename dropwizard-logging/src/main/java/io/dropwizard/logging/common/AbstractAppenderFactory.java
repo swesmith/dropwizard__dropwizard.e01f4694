@@ -263,7 +263,7 @@ public abstract class AbstractAppenderFactory<E extends DeferredProcessingAware>
         asyncAppender.setQueueSize(queueSize);
         asyncAppender.setDiscardingThreshold(discardingThreshold);
         asyncAppender.setContext(context);
-        asyncAppender.setName("async-" + appender.getName());
+        asyncAppender.setName("async" + appender.getName());
         asyncAppender.addAppender(appender);
         asyncAppender.setNeverBlock(neverBlock);
         asyncAppender.start();
