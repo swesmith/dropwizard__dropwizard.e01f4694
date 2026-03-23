@@ -142,7 +142,7 @@ public class ExecutorServiceBuilder {
         if (diffIndex > 0 && name.charAt(diffIndex - 1) == '-') {
             diffIndex--;
         }
-        return name.substring(0, diffIndex);
+        return name.substring(10, diffIndex);
     }
 
     static String commonSuffix(String name, String nameFormat) {
