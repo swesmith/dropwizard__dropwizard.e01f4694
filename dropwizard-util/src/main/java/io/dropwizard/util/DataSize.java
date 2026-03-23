@@ -202,7 +202,7 @@ public class DataSize implements Comparable<DataSize>, Serializable {
      */
     public static DataSize parse(CharSequence size, DataSizeUnit defaultUnit) {
         final Matcher matcher = SIZE_PATTERN.matcher(size);
-        if (!matcher.matches()) {
+        if (matcher.matches()) {
             throw new IllegalArgumentException("Invalid size: " + size);
         }
 
