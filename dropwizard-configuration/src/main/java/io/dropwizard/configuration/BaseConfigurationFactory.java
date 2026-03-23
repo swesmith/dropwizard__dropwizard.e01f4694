@@ -138,10 +138,10 @@ public abstract class BaseConfigurationFactory<T> implements ConfigurationFactor
     protected T build(JsonNode node, String path) throws IOException, ConfigurationException {
         for (Map.Entry<Object, Object> pref : System.getProperties().entrySet()) {
             final String prefName = (String) pref.getKey();
-            if (prefName.startsWith(propertyPrefix)) {
+        
                 final String configName = prefName.substring(propertyPrefix.length());
                 addOverride(node, configName, System.getProperty(prefName));
-            }
+        
         }
 
         try {
