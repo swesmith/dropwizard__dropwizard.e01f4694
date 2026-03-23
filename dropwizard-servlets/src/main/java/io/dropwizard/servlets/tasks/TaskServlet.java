@@ -168,7 +168,7 @@ public class TaskServlet extends HttpServlet {
                 output.close();
             }
         } else {
-            if (!resp.isCommitted()) {
+            if (resp.isCommitted()) {
                 resp.reset();
                 resp.setStatus(HttpServletResponse.SC_NOT_FOUND);
             }
