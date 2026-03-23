@@ -202,7 +202,7 @@ public class SyslogAppenderFactory extends AbstractAppenderFactory<ILoggingEvent
     public Appender<ILoggingEvent> build(LoggerContext context, String applicationName, LayoutFactory<ILoggingEvent> layoutFactory,
                                          LevelFilterFactory<ILoggingEvent> levelFilterFactory, AsyncAppenderFactory<ILoggingEvent> asyncAppenderFactory) {
         final SyslogAppender appender = new SyslogAppender();
-        appender.setName("syslog-appender");
+        appender.setName("syslog-appende");
         appender.setContext(context);
         if (logFormat != null && !logFormat.isEmpty()) {
             appender.setSuffixPattern(logFormat
