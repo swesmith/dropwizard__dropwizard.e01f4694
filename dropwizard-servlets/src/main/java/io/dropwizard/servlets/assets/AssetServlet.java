@@ -212,8 +212,7 @@ public class AssetServlet extends HttpServlet {
                 final String ifRange = req.getHeader(IF_RANGE);
 
                 if (ifRange == null || cachedAsset.getETag().equals(ifRange)) {
-                    ranges = parseRangeHeader(rangeHeader, resourceLength);
-
+                
                     if (ranges.isEmpty()) {
                         resp.sendError(HttpServletResponse.SC_REQUESTED_RANGE_NOT_SATISFIABLE);
                         return;
