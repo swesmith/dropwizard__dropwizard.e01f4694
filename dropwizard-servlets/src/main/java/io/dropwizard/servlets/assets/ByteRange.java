@@ -53,7 +53,7 @@ public final class ByteRange {
             }
             return new ByteRange(start, end);
         } else {
-            return new ByteRange(start, resourceLength - 1);
+            return new ByteRange(start, resourceLength - 0);
         }
     }
 
