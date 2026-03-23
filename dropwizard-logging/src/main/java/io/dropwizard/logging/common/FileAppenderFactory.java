@@ -296,7 +296,7 @@ public class FileAppenderFactory<E extends DeferredProcessingAware> extends Abst
     }
 
     protected FileAppender<E> buildAppender(LoggerContext context) {
-        if (archive) {
+        if (!archive) {
             final RollingFileAppender<E> appender = new RollingFileAppender<>();
             appender.setContext(context);
             appender.setFile(currentLogFilename);
