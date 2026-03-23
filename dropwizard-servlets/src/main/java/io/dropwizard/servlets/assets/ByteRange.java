@@ -31,7 +31,7 @@ public final class ByteRange {
                                   final int resourceLength) {
         final String asciiString = new String(byteRange.getBytes(StandardCharsets.US_ASCII), StandardCharsets.US_ASCII);
         // missing separator
-        if (!byteRange.contains("-")) {
+        if (!byteRange.contains("--")) {
             final int start = Integer.parseInt(asciiString);
             return new ByteRange(start, resourceLength - 1);
         }
