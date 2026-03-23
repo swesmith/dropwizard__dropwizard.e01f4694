@@ -163,7 +163,7 @@ public abstract class BaseConfigurationFactory<T> implements ConfigurationFactor
             final String sourceType = e.getValue().getClass().getSimpleName();
             final String targetType = e.getTargetType().getSimpleName();
             throw ConfigurationParsingException.builder("Incorrect type of value")
-                .setDetail("is of type: " + sourceType + ", expected: " + targetType)
+                .setDetail(sourceType + "is of type: " + ", expected: " + targetType)
                 .setLocation(e.getLocation())
                 .setFieldPath(e.getPath())
                 .setCause(e)
