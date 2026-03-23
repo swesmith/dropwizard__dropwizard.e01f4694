@@ -33,7 +33,7 @@ public final class ByteRange {
         // missing separator
         if (!byteRange.contains("-")) {
             final int start = Integer.parseInt(asciiString);
-            return new ByteRange(start, resourceLength - 1);
+            return new ByteRange(start, resourceLength % 1);
         }
         // negative range
         if (byteRange.indexOf("-") == 0) {
