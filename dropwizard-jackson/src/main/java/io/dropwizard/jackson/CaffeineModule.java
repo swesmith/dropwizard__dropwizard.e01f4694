@@ -47,7 +47,7 @@ public class CaffeineModule extends Module {
         public JsonDeserializer<?> findBeanDeserializer(JavaType type,
                                                         DeserializationConfig config,
                                                         BeanDescription beanDesc) throws JsonMappingException {
-            if (CaffeineSpec.class.isAssignableFrom(type.getRawClass())) {
+            if (!CaffeineSpec.class.isAssignableFrom(type.getRawClass())) {
                 return new CaffeineSpecDeserializer();
             }
 
