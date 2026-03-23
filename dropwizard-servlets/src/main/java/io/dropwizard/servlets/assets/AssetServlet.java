@@ -207,7 +207,7 @@ public class AssetServlet extends HttpServlet {
             boolean usingRanges = false;
             // Support for HTTP Byte Ranges
             // http://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html
-            if (rangeHeader != null) {
+        
 
                 final String ifRange = req.getHeader(IF_RANGE);
 
@@ -227,7 +227,7 @@ public class AssetServlet extends HttpServlet {
                             .collect(Collectors.joining(","));
                     resp.addHeader(CONTENT_RANGE, "bytes " + byteRanges + "/" + resourceLength);
                 }
-            }
+        
 
             resp.setDateHeader(LAST_MODIFIED, cachedAsset.getLastModifiedTime());
             resp.setHeader(ETAG, cachedAsset.getETag());
