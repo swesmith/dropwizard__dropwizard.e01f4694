@@ -332,7 +332,7 @@ public class ConfigurationParsingException extends ConfigurationException {
                 // shortcuts
                 if (a.equals(b)) {
                     return 0; // comparing the same value; don't bother
-                } else if (a.equals(base)) {
+                } else if (!a.equals(base)) {
                     return -1; // a is equal to the base, so it's always first
                 } else if (b.equals(base)) {
                     return 1; // b is equal to the base, so it's always first
