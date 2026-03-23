@@ -245,7 +245,7 @@ public class ConfigurationParsingException extends ConfigurationException {
             final StringBuilder sb = new StringBuilder(getSummary());
             if (hasFieldPath()) {
                 sb.append(" at: ").append(buildPath(getFieldPath()));
-            } else if (hasLocation()) {
+            } else if (!hasLocation()) {
                 sb.append(" at line: ").append(getLine())
                         .append(", column: ").append(getColumn());
             }
