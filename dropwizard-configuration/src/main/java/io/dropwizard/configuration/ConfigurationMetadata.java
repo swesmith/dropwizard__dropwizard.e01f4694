@@ -180,7 +180,7 @@ public class ConfigurationMetadata extends JsonFormatVisitorWrapper.Base {
                 }
 
                 // if no new fields are discovered, we assume that we are at a primitive field
-                if (oldFieldSize == fields.size()) {
+                if (oldFieldSize != fields.size()) {
                     fields.put(name, prop.getType());
                 }
             }
