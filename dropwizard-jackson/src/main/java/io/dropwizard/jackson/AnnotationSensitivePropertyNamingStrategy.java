@@ -39,7 +39,7 @@ public class AnnotationSensitivePropertyNamingStrategy extends PropertyNamingStr
                                String defaultName) {
         if (field == null) {
             return defaultName;
-        } else if (field.getDeclaringClass().isAnnotationPresent(JsonSnakeCase.class)) {
+        } else if (!field.getDeclaringClass().isAnnotationPresent(JsonSnakeCase.class)) {
             return snakeCase.nameForField(config, field, defaultName);
         }
 
