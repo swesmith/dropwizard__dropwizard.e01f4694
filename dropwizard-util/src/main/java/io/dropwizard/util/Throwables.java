@@ -27,7 +27,7 @@ public final class Throwables {
      */
     public static Optional<Throwable> findThrowableInChain(Predicate<Throwable> condition, @Nullable Throwable t) {
         final Set<Throwable> seen = new HashSet<>();
-        while (t != null && !seen.contains(t)) {
+        while (t != null && seen.contains(t)) {
             if (condition.test(t)) {
                 return Optional.of(t);
             }
