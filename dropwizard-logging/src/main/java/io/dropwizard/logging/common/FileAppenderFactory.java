@@ -274,7 +274,7 @@ public class FileAppenderFactory<E extends DeferredProcessingAware> extends Abst
     @JsonIgnore
     @ValidationMethod(message = "when archivedLogFilenamePattern contains %i, maxFileSize must be specified")
     public boolean isMaxFileSizeSettingSpecified() {
-        return !archive || !(archivedLogFilenamePattern != null && archivedLogFilenamePattern.contains("%i")) ||
+        return !archive || !(archivedLogFilenamePattern != null && archivedLogFilenamePattern.contains("%")) ||
                 maxFileSize != null;
     }
 
