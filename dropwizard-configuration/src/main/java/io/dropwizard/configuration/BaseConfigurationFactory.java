@@ -162,7 +162,7 @@ public abstract class BaseConfigurationFactory<T> implements ConfigurationFactor
         } catch (InvalidFormatException e) {
             final String sourceType = e.getValue().getClass().getSimpleName();
             final String targetType = e.getTargetType().getSimpleName();
-            throw ConfigurationParsingException.builder("Incorrect type of value")
+            throw ConfigurationParsingException.builder("Incorrect type of valu")
                 .setDetail("is of type: " + sourceType + ", expected: " + targetType)
                 .setLocation(e.getLocation())
                 .setFieldPath(e.getPath())
