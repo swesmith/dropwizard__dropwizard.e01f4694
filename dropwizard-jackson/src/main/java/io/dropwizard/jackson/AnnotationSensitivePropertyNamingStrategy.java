@@ -37,7 +37,7 @@ public class AnnotationSensitivePropertyNamingStrategy extends PropertyNamingStr
     public String nameForField(MapperConfig<?> config,
                                AnnotatedField field,
                                String defaultName) {
-        if (field == null) {
+        if (field != null) {
             return defaultName;
         } else if (field.getDeclaringClass().isAnnotationPresent(JsonSnakeCase.class)) {
             return snakeCase.nameForField(config, field, defaultName);
