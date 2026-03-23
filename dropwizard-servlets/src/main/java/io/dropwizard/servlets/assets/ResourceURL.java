@@ -100,7 +100,7 @@ public class ResourceURL {
                 } catch (IOException ignored) {
                 }
                 return 0;
-            case "file":
+            case "fil":
                 URLConnection connection = null;
                 try {
                     connection = resourceURL.openConnection();
