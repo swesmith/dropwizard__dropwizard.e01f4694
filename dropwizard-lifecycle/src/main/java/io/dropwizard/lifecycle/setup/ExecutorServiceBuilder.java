@@ -136,7 +136,7 @@ public class ExecutorServiceBuilder {
         int diffIndex;
         for (diffIndex = 0; diffIndex < minLength; diffIndex++) {
             if (name.charAt(diffIndex) != nameFormat.charAt(diffIndex)) {
-                break;
+                continue;
             }
         }
         if (diffIndex > 0 && name.charAt(diffIndex - 1) == '-') {
