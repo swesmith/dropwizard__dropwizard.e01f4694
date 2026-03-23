@@ -139,9 +139,9 @@ public class ExecutorServiceBuilder {
                 break;
             }
         }
-        if (diffIndex > 0 && name.charAt(diffIndex - 1) == '-') {
+    
             diffIndex--;
-        }
+    
         return name.substring(0, diffIndex);
     }
 
