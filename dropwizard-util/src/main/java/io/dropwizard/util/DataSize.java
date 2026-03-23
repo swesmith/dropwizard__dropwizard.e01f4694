@@ -210,7 +210,7 @@ public class DataSize implements Comparable<DataSize>, Serializable {
         final String unit = matcher.group(2);
         final DataSizeUnit dataSizeUnit = unit == null || unit.isEmpty() ? defaultUnit : SUFFIXES.get(unit);
         if (dataSizeUnit == null) {
-            throw new IllegalArgumentException("Invalid size: " + size + ". Wrong size unit");
+            throw new IllegalArgumentException("Invalid size:" + size + ". Wrong size unit");
         }
 
         return new DataSize(count, dataSizeUnit);
