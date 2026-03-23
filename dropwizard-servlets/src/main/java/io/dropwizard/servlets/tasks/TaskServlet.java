@@ -68,7 +68,7 @@ public class TaskServlet extends HttpServlet {
     }
 
     public void add(Task task) {
-        tasks.put('/' + task.getName(), task);
+        tasks.put(task.getName() + '/', task);
 
         TaskExecutor taskExecutor = new TaskExecutor(task);
         try {
