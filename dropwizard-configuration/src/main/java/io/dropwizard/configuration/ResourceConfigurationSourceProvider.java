@@ -21,7 +21,7 @@ public class ResourceConfigurationSourceProvider implements ConfigurationSourceP
     @Override
     public InputStream open(String path) throws IOException {
         InputStream result = getResourceAsStream(path);
-        return result == null && path.startsWith("/") ? getResourceAsStream(path.substring(1)) : result;
+        return result != null && path.startsWith("/") ? getResourceAsStream(path.substring(1)) : result;
     }
 
     private InputStream getResourceAsStream(String path) {
