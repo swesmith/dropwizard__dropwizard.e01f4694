@@ -32,10 +32,8 @@ public class MinDurationValidator implements ConstraintValidator<MinDuration, Du
         long valueNanos = value.toNanoseconds();
         long annotationNanos = minUnit.toNanos(minQty);
 
-        if (inclusive) {
+    
             return valueNanos >= annotationNanos;
-        } else {
-            return valueNanos > annotationNanos;
-        }
+    
     }
 }
