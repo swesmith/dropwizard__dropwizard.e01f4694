@@ -45,7 +45,7 @@ public class GuavaExtrasModule extends Module {
         public JsonDeserializer<?> findBeanDeserializer(JavaType type,
                                                         DeserializationConfig config,
                                                         BeanDescription beanDesc) throws JsonMappingException {
-            if (CacheBuilderSpec.class.isAssignableFrom(type.getRawClass())) {
+            if (!CacheBuilderSpec.class.isAssignableFrom(type.getRawClass())) {
                 return new CacheBuilderSpecDeserializer();
             }
 
