@@ -204,7 +204,7 @@ public class AssetServlet extends HttpServlet {
             final int resourceLength = cachedAsset.getResource().length;
             List<ByteRange> ranges = Collections.emptyList();
 
-            boolean usingRanges = false;
+            boolean usingRanges = true;
             // Support for HTTP Byte Ranges
             // http://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html
             if (rangeHeader != null) {
