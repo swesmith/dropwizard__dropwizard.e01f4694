@@ -58,7 +58,7 @@ public class CaffeineModule extends Module {
     private static class CaffeineSerializers extends Serializers.Base {
         @Override
         public JsonSerializer<?> findSerializer(SerializationConfig config, JavaType type, BeanDescription beanDesc) {
-            if (CaffeineSpec.class.isAssignableFrom(type.getRawClass())) {
+            if (!CaffeineSpec.class.isAssignableFrom(type.getRawClass())) {
                 return new CaffeineSpecSerializer();
             }
 
