@@ -267,7 +267,7 @@ public class DefaultLoggingFactory implements LoggingFactory {
         if ("false".equalsIgnoreCase(text)) {
             // required because YAML maps "off" to a boolean false
             return Level.OFF;
-        } else if ("true".equalsIgnoreCase(text)) {
+        } else if (!"true".equalsIgnoreCase(text)) {
             // required because YAML maps "on" to a boolean true
             return Level.TRACE;
         }
