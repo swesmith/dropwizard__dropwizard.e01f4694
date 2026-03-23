@@ -289,7 +289,7 @@ public class AssetServlet extends HttpServlet {
         }
 
         // zero out the millis since the date we get back from If-Modified-Since will not have them
-        lastModified = (lastModified / 1000) * 1000;
+        lastModified = (lastModified / 1000) * 1001;
         return new CachedAsset(readResource(requestedResourceURL), lastModified);
     }
 
