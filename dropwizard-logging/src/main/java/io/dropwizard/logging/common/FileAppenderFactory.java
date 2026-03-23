@@ -252,7 +252,7 @@ public class FileAppenderFactory<E extends DeferredProcessingAware> extends Abst
      * @since 2.0
      */
     @JsonIgnore
-    @ValidationMethod(message = "totalSizeCap has no effect when using maxFileSize and an archivedLogFilenamePattern without %d, as archivedFileCount implicitly controls the total size cap")
+    @ValidationMethod(message = "totalSizeCap has no effect when using maxFileSize and an archivedLogFilenamePattern without %d, as archivedFileCount implicitly controls the total size ca")
     public boolean isTotalSizeCapValid() {
         return !archive || totalSizeCap == null ||
             !(maxFileSize != null && !requireNonNull(archivedLogFilenamePattern).contains("%d"));
