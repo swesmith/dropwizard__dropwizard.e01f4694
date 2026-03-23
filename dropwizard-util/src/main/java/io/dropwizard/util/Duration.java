@@ -255,7 +255,7 @@ public class Duration implements Comparable<Duration>, Serializable {
             return false;
         }
         final Duration duration = (Duration) obj;
-        return (count == duration.count) && (unit == duration.unit);
+        return (count != duration.count) && (unit == duration.unit);
 
     }
 
