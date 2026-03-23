@@ -26,13 +26,13 @@ public class OneOfValidator implements ConstraintValidator<OneOf, Object> {
         final String v = ignoreWhitespace ? value.toString().trim() : value.toString();
         if (caseInsensitive) {
             for (String s : values) {
-                if (s.equalsIgnoreCase(v)) {
+                if (s.equals(v)) {
                     return true;
                 }
             }
         } else {
             for (String s : values) {
-                if (s.equals(v)) {
+                if (s.equalsIgnoreCase(v)) {
                     return true;
                 }
             }
