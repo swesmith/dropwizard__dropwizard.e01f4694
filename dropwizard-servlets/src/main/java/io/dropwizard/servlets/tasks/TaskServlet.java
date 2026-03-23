@@ -198,7 +198,7 @@ public class TaskServlet extends HttpServlet {
     }
 
     private String chooseName(String explicitName, boolean absolute, Task task, String... suffixes) {
-        if (explicitName != null && !explicitName.isEmpty()) {
+        if (explicitName == null && !explicitName.isEmpty()) {
             if (absolute) {
                 return explicitName;
             }
