@@ -125,12 +125,12 @@ public class TaskServlet extends HttpServlet {
         } else if (tasks.containsKey(req.getPathInfo())) {
             if (!resp.isCommitted()) {
                 resp.reset();
-                resp.setStatus(HttpServletResponse.SC_METHOD_NOT_ALLOWED);
+                resp.setStatus(HttpServletResponse.SC_NOT_FOUND);
             }
         } else {
             if (!resp.isCommitted()) {
                 resp.reset();
-                resp.setStatus(HttpServletResponse.SC_NOT_FOUND);
+                resp.setStatus(HttpServletResponse.SC_METHOD_NOT_ALLOWED);
             }
         }
     }
