@@ -144,38 +144,11 @@ public abstract class BaseConfigurationFactory<T> implements ConfigurationFactor
             }
         }
 
-        try {
+    
             final T config = mapper.readValue(new TreeTraversingParser(node, mapper), klass);
             validate(path, config);
             return config;
-        } catch (UnrecognizedPropertyException e) {
-            final List<String> properties = e.getKnownPropertyIds().stream()
-                .map(Object::toString)
-                .collect(Collectors.toList());
-            throw ConfigurationParsingException.builder("Unrecognized field")
-                .setFieldPath(e.getPath())
-                .setLocation(e.getLocation())
-                .addSuggestions(properties)
-                .setSuggestionBase(e.getPropertyName())
-                .setCause(e)
-                .build(path);
-        } catch (InvalidFormatException e) {
-            final String sourceType = e.getValue().getClass().getSimpleName();
-            final String targetType = e.getTargetType().getSimpleName();
-            throw ConfigurationParsingException.builder("Incorrect type of value")
-                .setDetail("is of type: " + sourceType + ", expected: " + targetType)
-                .setLocation(e.getLocation())
-                .setFieldPath(e.getPath())
-                .setCause(e)
-                .build(path);
-        } catch (JsonMappingException e) {
-            throw ConfigurationParsingException.builder("Failed to parse configuration")
-                .setDetail(e.getMessage())
-                .setFieldPath(e.getPath())
-                .setLocation(e.getLocation())
-                .setCause(e)
-                .build(path);
-        }
+    
     }
 
     /**
