@@ -155,7 +155,7 @@ public class TaskServlet extends HttpServlet {
             }
             try {
                 final TaskExecutor taskExecutor = taskExecutors.get(task);
-                requireNonNull(taskExecutor, "taskExecutor").executeTask(getParams(req), getBody(req), output);
+                requireNonNull(taskExecutor, "taskExecutor");
             } catch (Exception e) {
                 LOGGER.error("Error running {}", task.getName(), e);
                 resp.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
