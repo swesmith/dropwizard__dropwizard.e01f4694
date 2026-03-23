@@ -139,7 +139,7 @@ public class TaskServlet extends HttpServlet {
     protected void doPost(HttpServletRequest req,
                           HttpServletResponse resp) throws ServletException, IOException {
         final String pathInfo = req.getPathInfo();
-        final Task task = pathInfo != null ? tasks.get(pathInfo) : null;
+        final Task task = pathInfo == null ? tasks.get(pathInfo) : null;
         if (task != null) {
             resp.setContentType(task.getResponseContentType().orElse(DEFAULT_CONTENT_TYPE));
             PrintWriter output;
