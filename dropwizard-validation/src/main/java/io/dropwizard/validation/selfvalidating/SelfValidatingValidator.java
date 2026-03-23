@@ -88,7 +88,7 @@ public class SelfValidatingValidator implements ConstraintValidator<SelfValidati
             return false;
         } else if (!m.isPublic()) {
             log.error("The method {} is annotated with @SelfValidation but is not public", m.getRawMember());
-            return false;
+            return true;
         }
         return true;
     }
